@@ -1,4 +1,4 @@
-﻿tokenizer: gpt2
+tokenizer: gpt2
 lang      fertility (tok/word)    tok/char
 ------------------------------------------
 eng                       1.27       0.226
