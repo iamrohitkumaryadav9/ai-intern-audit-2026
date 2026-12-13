@@ -25,13 +25,17 @@ an estimate.
    FLM-4B's tokenizer. It is one command, under an hour.
 2. If FLM looks like the analogue: **keep Hindi and Marathi on FLM** and budget ≈2.5–2.8× English per request.
    **Route Bengali and the four Dravidian languages to a model with an Indic-efficient tokenizer** (≤1.4×). For
-   those languages FLM's 4096-token window holds only about 460 English-tokens' worth of content, so a typical
-   long request doesn't fit at all. Per GPU, they serve 6–9× fewer users for the same content.
-3. Route by measured per-language parity (threshold ≈3×), not by "Indic vs English".
+   those languages FLM's 4096-token window holds only about 460–710 English-tokens' worth of content (Kannada and
+   Malayalam ≈460, Bengali ≈710), so a typical long request doesn't fit at all. Per GPU, they serve 6–9× fewer
+   users for the same content.
+3. Route by measured per-language parity, not by "Indic vs English". The cut-off is a policy choice, not a measured
+   value. The measured values fall into two groups (≤2.8× and ≥5.8×), so any cut-off between them gives the same
+   split; I'd use ≈3×.
 
 **Cost and capacity impact (if FLM looks like the analogue).** For the same conversation, Kannada traffic costs
-≈8.9× English in prompt tokens, generated tokens and KV memory. One L4 holds 25 concurrent full-length English
-contexts (Part B) but only ≈2.8 Kannada ones carrying the same content.
+≈8.9× English in prompt tokens, generated tokens and KV memory. So one L4's KV cache serves ≈8.9× fewer Kannada
+conversations of equal content (Part B: 25 full 4096-token sequences per L4). And any Kannada content above ≈460
+English-token-equivalents doesn't fit the 4096-token window at all.
 
 **Biggest caveat.** The test text is formal, native-script, translated Wikipedia-style prose. Real chat traffic
 often uses romanised or code-mixed Hindi and Kannada ("Hinglish"), which tokenizes much closer to English. So

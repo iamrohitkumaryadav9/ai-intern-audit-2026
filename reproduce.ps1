@@ -29,4 +29,4 @@ New-Item -ItemType Directory -Force partA\results | Out-Null
 & $PY partA\scripts\analyze.py 2>$null | Out-Null
 & $PY partB\analysis.py | Out-Null
 # Tests
-& $PY -m pytest partA/tests partB -q -p no:cacheprovider
+& $PY -m pytest partA/tests partB partC -q -p no:cacheprovider

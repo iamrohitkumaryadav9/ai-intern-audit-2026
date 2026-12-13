@@ -238,3 +238,39 @@ I fixed this by capturing the baseline with Python (UTF-8, LF). Second clean run
 
 **Still open (deliberately not resolved by assertion):** the 29 s unexplained at batch 48 (B4 tests it); the
 served tokenizer is unmeasured; the e2e_p95 > wall-clock oddity in the log.
+
+---
+
+## E8 — 22:40–22:55 Targeted final review (triggered by my own review of Part C)
+
+**Hypothesis (mine, from reading the memo):** (1) Part C prices a six-language SFT but recommends a two-language
+fallback. (2) There is no rule for results between the 55% kill and 70% ship lines.
+**Both confirmed.**
+
+`partC/arithmetic.py` now has `sft_scenario(langs, yield_)`, `gate(win, err, stage)` and `reviewer_ledger(k)`.
+`partC/test_partC.py` adds 17 tests, including every gate boundary.
+**Command:** `& $PY partC/arithmetic.py`; `& $PY -m pytest partA/tests partB partC -q` → **38 passed**.
+
+| item | before | after | why |
+|---|---|---|---|
+| SFT data, six languages | 12k pairs × 3.6k (mean parity rounded to 6) = 43.2M tokens | 2000 × 600 × Σparity = **43.06M** (≈10.0 GPU-h generation, 2.42 GPU-h/epoch) | rounding removed; now labelled "rejected option" |
+| SFT data, **fallback hi + kn** | not computed (the 43M figure was implied) | 2000 × 600 × (2.52 + 8.86) = **13.66M** tokens, 3.16 GPU-h generation, 6·4.2e9·13.66M = 3.44e17 FLOP = **0.77 GPU-h/epoch** (kn only: 10.63M, 0.60) | the recommendation and its arithmetic must describe the same plan |
+| best-of-n filtering in the kill path | not costed | at yield 0.2: generation = 2000·300·Σp·(1 + 1/0.2) = **40.97M = 9.48 GPU-h**; training unchanged | filtering multiplies generation, not training |
+| day-1 eval sweep | "≈2 GPU-h" (never derived) | 50·4·120·Σp = 0.86M tokens = **0.20 GPU-h** | unsupported number, 10× too high |
+| gray zone 55–70% | undefined | day 5: KILL / PASS / GRAY. GRAY runs prompt iteration and that language's SFT in week 2, plus a 50-pair head-to-head. Final gate: SHIP only at ≥ 70% and ≤ 3%, otherwise formal | every outcome now maps to an action (tested) |
+| kill scope | "kill if kn < 55% → SFT on hi + kn" | per language; SFT only for the failing/gray language | the old rule trained Hindi on a Kannada failure |
+| success-gate lower bound | "≥ 70% (lower 95% bound > 60%)" | "≥ 70% (implies lower bound ≥ 63.6% at n = 200)" | the second condition was redundant |
+| reviewer ledger | 800 judgments + 5 h, fallback labels not budgeted | 0 / 1 / 2 languages in fallback = 25.0 / 27.5 / **30.0 h** | the worst case uses all slack; now stated |
+| DEFENSE #16 (3 min/pair) | "600 judgments; cut final to 150/lang" | (30 − 5) × 20 = **500**; the old fix still needed 700; minimal plan 100 + 100 + 300 = 500 | the old answer didn't fit its own budget |
+| DEFENSE #15 (30% rejected) | "must *review* 1.43N pairs, infeasible" | kn KILLED at day 5; SFT viable at yield 0.7 (12.9M tokens, 3.0 GPU-h, +100 labels) | contradicted the memo's judge-filtering procedure |
+| A4 memo context | "≈460 English tokens" for bn + Dravidian | 4096/parity = kn 462, mal 458, tel 494, tam 536, bn 711 → "460–710" | 460 was only true for kn/mal |
+| A4 memo / A3 capacity | "only ≈2.8 Kannada contexts per L4" | "≈8.9× fewer equal-content conversations, in KV-memory terms; content over ≈460 doesn't fit" | contradicted "doesn't fit at all" two lines earlier |
+| A4 routing threshold | "threshold ≈3×" | marked as a policy choice: any cut in (2.80, 5.76) gives the same split | it was presented as if derived |
+| Part B trade-off | "p95 ends near 122 s instead of the logged 105.4 s" | no comparison with `e2e_ms_p95` | the same file declares that column unreliable |
+
+Part C memo length: 798 → 925 words. The added decision procedure costs about 130 words; I judged it required.
+
+**Packaging and portability:** `env.ps1` hard-coded my absolute user path. It now resolves Python with
+`uv python find 3.12` (verified: Python 3.12.15, 38/38 pass).
+**Not changed:** the personal declaration in AI_USAGE.md is left blank for me to write. No native-speaker validation
+has been done or claimed; the Hindi glosses remain marked as unverified.

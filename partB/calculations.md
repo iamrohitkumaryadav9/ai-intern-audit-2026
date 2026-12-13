@@ -86,8 +86,11 @@ I chose 24 (not 25) because 24 is a measured row with 0 preemptions.
   giving wall ≈ 2 × 61.16 = **122.3 s (vs 151.41)**, generated goodput **200.9 tok/s (vs 162.3, +23.8%)**,
   `preempted_seqs` **0 (vs 23)**, peak `kv_cache_util` 0.93.
 - *Honest trade-offs:* for a 32-request burst the prediction is 61.16 + 36.30 = 97.5 s against 94.71 measured, so
-  **no gain (≈ −3%)**. Requests in the second wave queue for about 61 s, so p95 latency for a 48-burst ends near
-  122 s instead of the logged 105.4 s, while the slowest request improves from ≈151 to ≈122 s.
+  **no gain (≈ −3%)**. Requests in the second wave queue for about 61 s, so for a 48-burst the p95 request finishes
+  near 122 s after submission, while the slowest request improves from ≈151 to ≈122 s (= `wall_clock_s`). I don't
+  compare this with the logged `e2e_ms_p95` (105.4 s), because that column exceeds wall-clock time on 12/13 rows and
+  is not measured on the same clock (see the end of this file). Whether p95 latency gets worse must be measured in
+  the validation rerun.
 - *Validation:* rerun rows 13–14 with `--max-num-seqs 24`. The prediction is confirmed if `preempted_seqs`=0, the
   batch-48 wall is 122 ± 6 s and goodput is ≥190 tok/s.
 - *The bigger lever, not proposed as "the" change because its estimate rests on my model rather than a measured row:*

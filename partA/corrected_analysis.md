@@ -83,8 +83,9 @@ orthography is precisely what differs between languages.
    parity × English, never less.
 3. *Capacity and context.* With max_model_len 4096, a Kannada user gets the content equivalent of 4096 / 8.86 ≈ 460
    English tokens. An English-sized 3584-in/512-out request becomes ≈32k/4.5k tokens and **does not fit at all**. Per
-   GPU, KV capacity in content terms drops by the same factor (25 concurrent 4096-token English sequences per L4 is
-   worth about 25 / 8.86 ≈ 2.8 Kannada ones).
+   GPU, KV memory per unit of content rises by the same factor, so an L4 serves ≈8.86× fewer Kannada conversations of
+   equal content. This holds only in KV-memory terms: a Kannada equivalent of a full 4096-token English context
+   (≈36k tokens) cannot exist under max_model_len 4096.
 4. *Input and output.* Parity applies to both if the reply carries the same content, but outputs are priced per
    generated token and are the slower phase (Part B). Output-side parity should be checked on real model outputs.
    Generation may phrase things differently from human translators.

@@ -17,8 +17,9 @@ log's `kv_cache_util` on 13/13 rows and its preemption counts exactly (7 = 32−
 counts prompt tokens. Honest batch-24 goodput is **200.9 generated tok/s** by two independent methods. The log's own
 batch-48 row (162 tok/s generated) refutes the "batch 48 ≈ 3200 tok/s" claim. → `partB/calculations.md`.
 
-**Part C — casual register.** Prompt-engineering, gated per language, with a pre-committed fallback to LoRA-SFT for
-Hindi and Kannada. The binding constraint is a reviewer who can verify 2 of 6 languages, not the GPU.
+**Part C — casual register.** Prompt-engineering, gated per language (PASS / GRAY / KILL at day 5, SHIP / formal at
+week 3), with a pre-committed LoRA-SFT fallback only for whichever of Hindi / Kannada misses the gate (0.77 GPU-h/epoch
+for both). The binding constraint is a reviewer who can verify 2 of 6 languages, not the GPU.
 → `partC/memo.md`.
 
 ## Layout
@@ -26,12 +27,12 @@ Hindi and Kannada. The binding constraint is a reviewer who can verify 2 of 6 la
 ```
 NOTEBOOK.md          chronological lab notebook (graded)
 AI_USAGE.md          honest account of AI assistance and AI errors caught
-DEFENSE.md           live-demo script, positions, 19 derived counterfactuals
+DEFENSE.md           live-demo script, positions, 20 derived counterfactuals
 reproduce.ps1        clean rebuild of every generated file + tests
 partA/  README.md (A1 corpus, A2 audit table) · corrected_analysis.md (A3) · memo.md (A4)
         scripts/ experiments/ tests/ results/ corpus/flores200/ (+MANIFEST.json)
 partB/  calculations.md (B1–B4) · analysis.py · test_partB.py · results/
-partC/  memo.md · arithmetic.py
+partC/  memo.md · arithmetic.py · test_partC.py
 starter_kit_original/  the supplied files, unmodified
 ```
 
@@ -41,8 +42,8 @@ starter_kit_original/  the supplied files, unmodified
 # Python 3.12 (uv-managed). Deps go into .pydeps because this machine's Application Control
 # policy blocks venv python.exe copies. On other machines a normal venv works.
 uv python install 3.12
-uv pip install --python <path-to-python3.12> --target .pydeps -r requirements.txt
-. .\env.ps1            # sets $PY, PYTHONPATH, HF_HOME (edit $PY or set $env:PY312 if your path differs)
+uv pip install --python (uv python find 3.12) --target .pydeps -r requirements.txt
+. .\env.ps1            # sets $PY (via `uv python find 3.12`, or $env:PY312 if set), PYTHONPATH, HF_HOME
 ```
 Tokenizer files are downloaded from Hugging Face at pinned revisions on first use (no model weights).
 
@@ -56,8 +57,11 @@ Individual steps are listed inside `reproduce.ps1`. Measured runtime: about 2.5 
 
 ## Tests
 
-`& $PY -m pytest partA/tests partB -q` gives **21 passed**. They cover one regression test per confirmed v0 defect,
-one per "harmless" verdict, corpus integrity (sha256 + alignment), and hand re-derivations of the Part B numbers.
+`& $PY -m pytest partA/tests partB partC -q` gives **38 passed**. They cover:
+- one regression test per confirmed v0 defect, and one per "harmless" verdict;
+- corpus integrity (sha256 + alignment);
+- hand re-derivations of the Part B numbers;
+- the Part C SFT scenarios, the gate decision procedure at every boundary, and the reviewer ledger.
 
 ## Plan vs actual
 

@@ -31,7 +31,18 @@ All of these are recorded in NOTEBOOK.md (E5, E6), where they happened:
 5. **A fabricated dead end:** while drafting the notebook it wrote that its "first instinct was SFT" for Part C. That
    was not true of its actual reasoning, so it was deleted before commit and replaced with what actually happened.
    This is exactly the "notebook written after the fact" failure the brief warns about.
-6. Its first corpus-build assertion failed on real FLORES data (stray spaces in Indic files). That was a correct
+6. **Caught by my own review, not by the AI.** Part C applied the six-language SFT cost (12k pairs, 43M tokens) to
+   a two-language fallback, and gave no decision rule for results between the 55% kill and 70% ship thresholds.
+   The agent's follow-up pass, prompted by that review, found more:
+   - an underived "≈2 GPU-h per eval sweep" (actually ≈0.2);
+   - a counterfactual whose fix still didn't fit the reviewer budget (700 > 500 judgments);
+   - a counterfactual that contradicted the memo's own filtering procedure;
+   - "≈460 English tokens" applied to languages where it is up to 710;
+   - "≈2.8 Kannada contexts", which contradicts "doesn't fit at all";
+   - an unjustified "≈3×" routing threshold;
+   - a comparison against a log column the document itself calls unreliable.
+   All are recorded in NOTEBOOK E8.
+7. Its first corpus-build assertion failed on real FLORES data (stray spaces in Indic files). That was a correct
    alarm, not an AI error, and the investigation became evidence for A2.
 
 ## What was verified independently of the AI's prose
@@ -40,7 +51,8 @@ All of these are recorded in NOTEBOOK.md (E5, E6), where they happened:
   re-derives the headline numbers by hand arithmetic, not through `analysis.py`).
 - v0's exact output was reproduced before any change, and the ablation harness is *asserted* equal to the original code.
 - The FLORES license and vLLM metric names were checked against upstream sources, not taken from memory.
-- 21/21 tests pass. A clean rebuild reproduces all result files byte-for-byte (see README).
+- 38/38 tests pass (21 at first submission; 17 Part C tests added in the final review). A clean rebuild
+  reproduces all result files byte-for-byte (see README).
 
 ## To be completed by me (the submitter) before submission
 
