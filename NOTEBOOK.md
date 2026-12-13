@@ -212,3 +212,29 @@ epoch, so it isn't. The decisive point was that with no API, synthetic casual da
 (c), with a pre-committed fallback to (a) for hi+kn only. For (b), the Part A parity numbers turned "adds latency"
 into a number: +3 s per reply for Hindi and +11 s for Kannada, unstreamable. That was the clearest link between
 Part A and Part C.
+
+---
+
+## E7 — 22:25–22:35 Clean reproduction and adversarial review
+
+**Hypothesis:** every generated file is a deterministic function of the tarball, the pinned tokenizers and the code.
+**Command:** `.\reproduce.ps1` (deletes corpus and results, rebuilds everything, runs the tests), run twice, then `git status`.
+**Result:** the first run differed in exactly one file, `baseline_original_gpt2.txt`. The content was identical; only
+line endings and BOM differed, because I had captured it with PowerShell's `Tee-Object` and later with `Out-File`.
+I fixed this by capturing the baseline with Python (UTF-8, LF). Second clean run: **zero diff**, 21/21 tests pass.
+
+**Hostile-reviewer pass (claims I changed or weakened):**
+- Part C: "SFT data can't be better than its generator" is false as stated, because best-of-n filtering can beat
+  the generator's average. The correct claim is that (a) is bounded by the generator's *best* outputs and our
+  ability to *filter* them, and filtering kn needs the scarce reviewer. I rewrote the inference and the kill
+  criterion, and added "acceptable-sample yield" as a day-1 output. I also trimmed the memo from 925 to 798 words
+  to stay at one page.
+- A4 memo: "points the wrong way" was rhetorical. It now says precisely: it overstates Hindi and understates the
+  Dravidian languages and Bengali.
+- corrected_analysis: the kan/eng per-byte ratio is 3.12 from the CSV, not the 3.11 I had computed from rounded cells.
+- DEFENSE counterfactual #3: 8192 × 114,688 B = **896 MiB**, not "917.5 MiB".
+- I confirmed grapheme counts are NFC-invariant on FLORES ben/hin (81,693 and 85,957 clusters, unchanged), while code
+  points are not. That is the justification for the production monitoring metric, now evidenced rather than assumed.
+
+**Still open (deliberately not resolved by assertion):** the 29 s unexplained at batch 48 (B4 tests it); the
+served tokenizer is unmeasured; the e2e_p95 > wall-clock oddity in the log.
