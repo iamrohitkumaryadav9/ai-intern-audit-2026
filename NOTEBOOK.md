@@ -183,3 +183,32 @@ use them for any conclusion.
 
 **Proposed change:** `max_num_seqs=24`. Predicted from measured rows: batch-48 goodput +24%. Honest trade-offs:
 0% gain at batch 32, and a worse p95 for the second wave.
+
+---
+
+## E6 — Write-ups, and corrections caught while writing them
+
+Writing the Part A docs forced me to re-derive every number from the JSON/CSV instead of from memory. That caught
+four errors, all of them mine:
+1. **Replication overstated (E4).** I had written "dev replicates within 0.03 in almost every cell". Computed from
+   `a3_metrics.csv`, only 32/42 cells are within 0.03. The true bound is **2.6% relative** in all 42 cells; the worst
+   is sarvam1 kan at 1.22 vs 1.25. E4 is marked corrected.
+2. Lowercasing inflation on FLORES is **+3.5%**, not the +3.4% I typed from the rounded table.
+3. Part B "e2e_p95 > wall clock on 11/13 rows" is actually **12/13**.
+4. **Part C:** "a 2% audit of hi+kn = 480 pairs" was wrong. 2% of 4,000 is 80. I replaced it with a meaningful
+   quantity: ±5 pp defect-rate precision needs 385 pairs/lang = 770 pairs = 19.2 h, i.e. 64% of the reviewer budget.
+   This *strengthens* the case against (a). `partC/arithmetic.py` now reproduces every memo number.
+
+**Two new latent v0 issues, found by accident:** I wrote a probe file with PowerShell 5.1, which silently added a
+BOM. That showed (i) v0 raises `ValueError` on text containing `<|endoftext|>`, and (ii) a BOM survives `str.strip()`
+and costs 3 gpt2 tokens. Neither affects any reported number, because the samples and FLORES have no BOM or special
+strings. So I list them as latent robustness issues, not counted findings. v1 is fixed (`utf-8-sig`,
+`disallowed_special=()`) and two tests were added (21/21 pass).
+
+**Part C reasoning:** I identified the reviewer (2/6 languages, 30 h) as the likely binding constraint early on.
+I ran the GPU arithmetic to check that the GPU wasn't *also* binding: ≈10 GPU-h of generation and ≈2.4 GPU-h per
+epoch, so it isn't. The decisive point was that with no API, synthetic casual data must come from a local model
+*prompted* to be casual. So (a) is bounded by (c), and (c)'s day-1 result is also (a)'s feasibility test. Choice:
+(c), with a pre-committed fallback to (a) for hi+kn only. For (b), the Part A parity numbers turned "adds latency"
+into a number: +3 s per reply for Hindi and +11 s for Kannada, unstreamable. That was the clearest link between
+Part A and Part C.

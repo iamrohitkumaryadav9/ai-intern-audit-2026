@@ -92,7 +92,7 @@ I chose 24 (not 25) because 24 is a measured row with 0 preemptions.
   batch-48 wall is 122 ± 6 s and goodput is ≥190 tok/s.
 - *The bigger lever, not proposed as "the" change because its estimate rests on my model rather than a measured row:*
   an fp8 KV cache halves bytes/token to 57,344, so 51 sequences fit. The bandwidth + serial-prefill model then
-  predicts ≈73 s and ≈336 tok/s for batch 48. That needs a quality evaluation of fp8 KV first.
+  predicts ≈74 s and ≈333 tok/s for batch 48 (ITL ≈ 97 ms at 195 GB/s; 48 × 0.5 s prefill + 511 × 97 ms decode). That needs a quality evaluation of fp8 KV first.
 
 ## B3 — The misread column and honest goodput
 
