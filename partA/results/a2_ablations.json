@@ -1,0 +1,457 @@
+{
+  "identity_check": "analyze_v0 defaults == original analyze() on both samples (asserted)",
+  "samples_gpt2": [
+    {
+      "ablation": "v0 (original)",
+      "eng_fert": 1.2652056277056276,
+      "eng_tpc": 0.2256359380861302,
+      "eng_fert_delta_pct": 0.0,
+      "eng_tpc_delta_pct": 0.0,
+      "hin_fert": 7.44845238095238,
+      "hin_tpc": 1.5791082199963777,
+      "hin_fert_delta_pct": 0.0,
+      "hin_tpc_delta_pct": 0.0
+    },
+    {
+      "ablation": "split() not split(' ')",
+      "eng_fert": 1.2830627705627706,
+      "eng_tpc": 0.2256359380861302,
+      "eng_fert_delta_pct": 1.411402420769013,
+      "eng_tpc_delta_pct": 0.0,
+      "hin_fert": 7.598452380952381,
+      "hin_tpc": 1.5791082199963777,
+      "hin_fert_delta_pct": 2.0138411622740473,
+      "hin_tpc_delta_pct": 0.0
+    },
+    {
+      "ablation": "no lower()",
+      "eng_fert": 1.2293290043290042,
+      "eng_tpc": 0.2195624371190122,
+      "eng_fert_delta_pct": -2.835635772635907,
+      "eng_tpc_delta_pct": -2.691725891998471,
+      "hin_fert": 7.44845238095238,
+      "hin_tpc": 1.5791082199963777,
+      "hin_fert_delta_pct": 0.0,
+      "hin_tpc_delta_pct": 0.0
+    },
+    {
+      "ablation": "no NFC",
+      "eng_fert": 1.2652056277056276,
+      "eng_tpc": 0.2256359380861302,
+      "eng_fert_delta_pct": 0.0,
+      "eng_tpc_delta_pct": 0.0,
+      "hin_fert": 7.44845238095238,
+      "hin_tpc": 1.5791082199963777,
+      "hin_fert_delta_pct": 0.0,
+      "hin_tpc_delta_pct": 0.0
+    },
+    {
+      "ablation": "graphemes not code points",
+      "eng_fert": 1.2652056277056276,
+      "eng_tpc": 0.2256359380861302,
+      "eng_fert_delta_pct": 0.0,
+      "eng_tpc_delta_pct": 0.0,
+      "hin_fert": 7.44845238095238,
+      "hin_tpc": 2.4497322122322123,
+      "hin_fert_delta_pct": 0.0,
+      "hin_tpc_delta_pct": 55.133902870686825
+    },
+    {
+      "ablation": "ratio of sums",
+      "eng_fert": 1.2531645569620253,
+      "eng_tpc": 0.22098214285714285,
+      "eng_fert_delta_pct": -0.9517085981855785,
+      "eng_tpc_delta_pct": -2.062523934999614,
+      "hin_fert": 7.403225806451613,
+      "hin_tpc": 1.5827586206896551,
+      "hin_fert_delta_pct": -0.6071942490553265,
+      "hin_tpc_delta_pct": 0.2311684941571485
+    }
+  ],
+  "flores_gpt2": [
+    {
+      "ablation": "v0 (original)",
+      "eng_Latn_fert": 1.2873650861783383,
+      "eng_Latn_tpc": 0.21405492896120265,
+      "eng_Latn_fert_delta_pct": 0.0,
+      "eng_Latn_tpc_delta_pct": 0.0,
+      "hin_Deva_fert": 7.865102262246349,
+      "hin_Deva_tpc": 1.5292604763997875,
+      "hin_Deva_fert_delta_pct": 0.0,
+      "hin_Deva_tpc_delta_pct": 0.0,
+      "kan_Knda_fert": 22.569814271755327,
+      "kan_Knda_tpc": 2.6598958360992717,
+      "kan_Knda_fert_delta_pct": 0.0,
+      "kan_Knda_tpc_delta_pct": 0.0,
+      "tam_Taml_fert": 25.12700532444815,
+      "tam_Taml_tpc": 2.723940943061701,
+      "tam_Taml_fert_delta_pct": 0.0,
+      "tam_Taml_tpc_delta_pct": 0.0,
+      "ben_Beng_fert": 13.384791161332112,
+      "ben_Beng_tpc": 1.9930469224223055,
+      "ben_Beng_fert_delta_pct": 0.0,
+      "ben_Beng_tpc_delta_pct": 0.0
+    },
+    {
+      "ablation": "split() not split(' ')",
+      "eng_Latn_fert": 1.2873650861783383,
+      "eng_Latn_tpc": 0.21405492896120265,
+      "eng_Latn_fert_delta_pct": 0.0,
+      "eng_Latn_tpc_delta_pct": 0.0,
+      "hin_Deva_fert": 7.866883101778983,
+      "hin_Deva_tpc": 1.5292604763997875,
+      "hin_Deva_fert_delta_pct": 0.022642293428046592,
+      "hin_Deva_tpc_delta_pct": 0.0,
+      "kan_Knda_fert": 23.019266063108855,
+      "kan_Knda_tpc": 2.6598958360992717,
+      "kan_Knda_fert_delta_pct": 1.9913845366285905,
+      "kan_Knda_tpc_delta_pct": 0.0,
+      "tam_Taml_fert": 25.252269044440176,
+      "tam_Taml_tpc": 2.723940943061701,
+      "tam_Taml_fert_delta_pct": 0.498522280608377,
+      "tam_Taml_tpc_delta_pct": 0.0,
+      "ben_Beng_fert": 13.438288905458442,
+      "ben_Beng_tpc": 1.9930469224223055,
+      "ben_Beng_fert_delta_pct": 0.39969054041636715,
+      "ben_Beng_tpc_delta_pct": 0.0
+    },
+    {
+      "ablation": "no lower()",
+      "eng_Latn_fert": 1.2444278318059754,
+      "eng_Latn_tpc": 0.20700197182994035,
+      "eng_Latn_fert_delta_pct": -3.3352818740662094,
+      "eng_Latn_tpc_delta_pct": -3.2949286267267643,
+      "hin_Deva_fert": 7.864744848400067,
+      "hin_Deva_tpc": 1.5291895055915492,
+      "hin_Deva_fert_delta_pct": -0.0045443000531395295,
+      "hin_Deva_tpc_delta_pct": -0.004640858070519052,
+      "kan_Knda_fert": 22.568569626947852,
+      "kan_Knda_tpc": 2.659726467182558,
+      "kan_Knda_fert_delta_pct": -0.005514643552172974,
+      "kan_Knda_tpc_delta_pct": -0.0063675018553390784,
+      "tam_Taml_fert": 25.125554610684553,
+      "tam_Taml_tpc": 2.7237683593917685,
+      "tam_Taml_fert_delta_pct": -0.0057735243211989,
+      "tam_Taml_tpc_delta_pct": -0.006335808064122832,
+      "ben_Beng_fert": 13.384069395545358,
+      "ben_Beng_tpc": 1.992938311549727,
+      "ben_Beng_fert_delta_pct": -0.005392432187053289,
+      "ben_Beng_tpc_delta_pct": -0.005449488988774793
+    },
+    {
+      "ablation": "no NFC",
+      "eng_Latn_fert": 1.2873650861783383,
+      "eng_Latn_tpc": 0.21405492896120265,
+      "eng_Latn_fert_delta_pct": 0.0,
+      "eng_Latn_tpc_delta_pct": 0.0,
+      "hin_Deva_fert": 7.856388053004132,
+      "hin_Deva_tpc": 1.5289982057455178,
+      "hin_Deva_fert_delta_pct": -0.11079587971852765,
+      "hin_Deva_tpc_delta_pct": -0.017150162337752274,
+      "kan_Knda_fert": 22.57227476892406,
+      "kan_Knda_tpc": 2.659929706693366,
+      "kan_Knda_fert_delta_pct": 0.010901716509971552,
+      "kan_Knda_tpc_delta_pct": 0.001273380469815382,
+      "tam_Taml_fert": 25.127267562210385,
+      "tam_Taml_tpc": 2.723943628905818,
+      "tam_Taml_fert_delta_pct": 0.0010436490892956954,
+      "tam_Taml_tpc_delta_pct": 9.860140777761827e-05,
+      "ben_Beng_fert": 13.31875469858154,
+      "ben_Beng_tpc": 2.003468564625144,
+      "ben_Beng_fert_delta_pct": -0.4933693918314395,
+      "ben_Beng_tpc_delta_pct": 0.5228999922476719
+    },
+    {
+      "ablation": "graphemes not code points",
+      "eng_Latn_fert": 1.2873650861783383,
+      "eng_Latn_tpc": 0.21405652260381,
+      "eng_Latn_fert_delta_pct": 0.0,
+      "eng_Latn_tpc_delta_pct": 0.000744501710418098,
+      "hin_Deva_fert": 7.865102262246349,
+      "hin_Deva_tpc": 2.340606534123297,
+      "hin_Deva_fert_delta_pct": 0.0,
+      "hin_Deva_tpc_delta_pct": 53.054798070345406,
+      "kan_Knda_fert": 22.569814271755327,
+      "kan_Knda_tpc": 4.065644764074761,
+      "kan_Knda_fert_delta_pct": 0.0,
+      "kan_Knda_tpc_delta_pct": 52.84977362260227,
+      "tam_Taml_fert": 25.12700532444815,
+      "tam_Taml_tpc": 4.214785130493208,
+      "tam_Taml_fert_delta_pct": 0.0,
+      "tam_Taml_tpc_delta_pct": 54.731149411624294,
+      "ben_Beng_fert": 13.384791161332112,
+      "ben_Beng_tpc": 3.1886684878231466,
+      "ben_Beng_fert_delta_pct": 0.0,
+      "ben_Beng_tpc_delta_pct": 59.989634561523964
+    },
+    {
+      "ablation": "ratio of sums",
+      "eng_Latn_fert": 1.2782064745902013,
+      "eng_Latn_tpc": 0.21212878977320088,
+      "eng_Latn_fert_delta_pct": -0.7114230210580903,
+      "eng_Latn_tpc_delta_pct": -0.8998340740618432,
+      "hin_Deva_fert": 7.8247105150298255,
+      "hin_Deva_tpc": 1.529928342735173,
+      "hin_Deva_fert_delta_pct": -0.5135565421750481,
+      "hin_Deva_tpc_delta_pct": 0.04367250351999733,
+      "kan_Knda_fert": 22.297020088608363,
+      "kan_Knda_tpc": 2.661711114492092,
+      "kan_Knda_fert_delta_pct": -1.2086682675468357,
+      "kan_Knda_tpc_delta_pct": 0.06824622108069366,
+      "tam_Taml_fert": 24.900385185185186,
+      "tam_Taml_tpc": 2.726213415860534,
+      "tam_Taml_fert_delta_pct": -0.9018987194724116,
+      "tam_Taml_tpc_delta_pct": 0.0834259202506341,
+      "ben_Beng_fert": 13.263708771571531,
+      "ben_Beng_tpc": 1.9923384282657546,
+      "ben_Beng_fert_delta_pct": -0.9046266639585729,
+      "ben_Beng_tpc_delta_pct": -0.03554829284650532
+    }
+  ],
+  "flores_xlmr": [
+    {
+      "ablation": "v0 (original)",
+      "eng_Latn_fert": 1.4376430063698566,
+      "eng_Latn_tpc": 0.23843310050124455,
+      "eng_Latn_fert_delta_pct": 0.0,
+      "eng_Latn_tpc_delta_pct": 0.0,
+      "hin_Deva_fert": 1.5055586001422465,
+      "hin_Deva_tpc": 0.293603329521617,
+      "hin_Deva_fert_delta_pct": 0.0,
+      "hin_Deva_tpc_delta_pct": 0.0,
+      "kan_Knda_fert": 2.552366348901363,
+      "kan_Knda_tpc": 0.30222949525846077,
+      "kan_Knda_fert_delta_pct": 0.0,
+      "kan_Knda_tpc_delta_pct": 0.0,
+      "tam_Taml_fert": 2.4727492555034005,
+      "tam_Taml_tpc": 0.2690231785304005,
+      "tam_Taml_fert_delta_pct": 0.0,
+      "tam_Taml_tpc_delta_pct": 0.0,
+      "ben_Beng_fert": 2.180233759187804,
+      "ben_Beng_tpc": 0.32513158667991104,
+      "ben_Beng_fert_delta_pct": 0.0,
+      "ben_Beng_tpc_delta_pct": 0.0
+    },
+    {
+      "ablation": "split() not split(' ')",
+      "eng_Latn_fert": 1.4376430063698566,
+      "eng_Latn_tpc": 0.23843310050124455,
+      "eng_Latn_fert_delta_pct": 0.0,
+      "eng_Latn_tpc_delta_pct": 0.0,
+      "hin_Deva_fert": 1.5059387850239425,
+      "hin_Deva_tpc": 0.293603329521617,
+      "hin_Deva_fert_delta_pct": 0.02525208129793682,
+      "hin_Deva_tpc_delta_pct": 0.0,
+      "kan_Knda_fert": 2.6044606828448558,
+      "kan_Knda_tpc": 0.30222949525846077,
+      "kan_Knda_fert_delta_pct": 2.0410210299910956,
+      "kan_Knda_tpc_delta_pct": 0.0,
+      "tam_Taml_fert": 2.4857320184637746,
+      "tam_Taml_tpc": 0.2690231785304005,
+      "tam_Taml_fert_delta_pct": 0.5250335403591505,
+      "tam_Taml_tpc_delta_pct": 0.0,
+      "ben_Beng_fert": 2.1886508795749378,
+      "ben_Beng_tpc": 0.32513158667991104,
+      "ben_Beng_fert_delta_pct": 0.3860650424140446,
+      "ben_Beng_tpc_delta_pct": 0.0
+    },
+    {
+      "ablation": "no lower()",
+      "eng_Latn_fert": 1.4126251064325934,
+      "eng_Latn_tpc": 0.23432935259196244,
+      "eng_Latn_fert_delta_pct": -1.7402025277773978,
+      "eng_Latn_tpc_delta_pct": -1.7211317978313554,
+      "hin_Deva_fert": 1.505217521656914,
+      "hin_Deva_tpc": 0.29353114592145485,
+      "hin_Deva_fert_delta_pct": -0.0226546137294408,
+      "hin_Deva_tpc_delta_pct": -0.02458541607132252,
+      "kan_Knda_fert": 2.551288258482388,
+      "kan_Knda_tpc": 0.3020706572426258,
+      "kan_Knda_fert_delta_pct": -0.042238858831498076,
+      "kan_Knda_tpc_delta_pct": -0.0525554316593618,
+      "tam_Taml_fert": 2.4722158340595266,
+      "tam_Taml_tpc": 0.26894929324221584,
+      "tam_Taml_fert_delta_pct": -0.021571998967817804,
+      "tam_Taml_tpc_delta_pct": -0.027464283407940368,
+      "ben_Beng_fert": 2.1800816573867827,
+      "ben_Beng_tpc": 0.32511431644518113,
+      "ben_Beng_fert_delta_pct": -0.006976398763680389,
+      "ben_Beng_tpc_delta_pct": -0.00531176773880116
+    },
+    {
+      "ablation": "no NFC",
+      "eng_Latn_fert": 1.4376430063698566,
+      "eng_Latn_tpc": 0.23843310050124455,
+      "eng_Latn_fert_delta_pct": 0.0,
+      "eng_Latn_tpc_delta_pct": 0.0,
+      "hin_Deva_fert": 1.5055966056150345,
+      "hin_Deva_tpc": 0.2939058113779392,
+      "hin_Deva_fert_delta_pct": 0.0025243436412499824,
+      "hin_Deva_tpc_delta_pct": 0.10302398709682556,
+      "kan_Knda_fert": 2.5537343077922054,
+      "kan_Knda_tpc": 0.3023709544345518,
+      "kan_Knda_fert_delta_pct": 0.053595710953924174,
+      "kan_Knda_tpc_delta_pct": 0.04680521865348316,
+      "tam_Taml_fert": 2.4728632719217645,
+      "tam_Taml_tpc": 0.2690330461888208,
+      "tam_Taml_fert_delta_pct": 0.004610917104117691,
+      "tam_Taml_tpc_delta_pct": 0.003667958454070503,
+      "ben_Beng_fert": 2.181508444815537,
+      "ben_Beng_tpc": 0.32866842755941794,
+      "ben_Beng_fert_delta_pct": 0.058465548584462915,
+      "ben_Beng_tpc_delta_pct": 1.087818294009337
+    },
+    {
+      "ablation": "graphemes not code points",
+      "eng_Latn_fert": 1.4376430063698566,
+      "eng_Latn_tpc": 0.23843465220588855,
+      "eng_Latn_fert_delta_pct": 0.0,
+      "eng_Latn_tpc_delta_pct": 0.0006507924615903915,
+      "hin_Deva_fert": 1.5055586001422465,
+      "hin_Deva_tpc": 0.44804407857549483,
+      "hin_Deva_fert_delta_pct": 0.0,
+      "hin_Deva_tpc_delta_pct": 52.60183844151771,
+      "kan_Knda_fert": 2.552366348901363,
+      "kan_Knda_tpc": 0.4614768407614123,
+      "kan_Knda_fert_delta_pct": 0.0,
+      "kan_Knda_tpc_delta_pct": 52.690868363713584,
+      "tam_Taml_fert": 2.4727492555034005,
+      "tam_Taml_tpc": 0.4156879082855505,
+      "tam_Taml_fert_delta_pct": 0.0,
+      "tam_Taml_tpc_delta_pct": 54.517506839499504,
+      "ben_Beng_fert": 2.180233759187804,
+      "ben_Beng_tpc": 0.5187541652042843,
+      "ben_Beng_fert_delta_pct": 0.0,
+      "ben_Beng_tpc_delta_pct": 59.55206644225337
+    },
+    {
+      "ablation": "ratio of sums",
+      "eng_Latn_fert": 1.4254600246564084,
+      "eng_Latn_tpc": 0.236566717436935,
+      "eng_Latn_fert_delta_pct": -0.8474274670045562,
+      "eng_Latn_tpc_delta_pct": -0.7827701189079722,
+      "hin_Deva_fert": 1.4903894888689617,
+      "hin_Deva_tpc": 0.2914087513340448,
+      "hin_Deva_fert_delta_pct": -1.0075404087128594,
+      "hin_Deva_tpc_delta_pct": -0.7474636582452664,
+      "kan_Knda_fert": 2.5175092553256055,
+      "kan_Knda_tpc": 0.30052815753439543,
+      "kan_Knda_fert_delta_pct": -1.365677524731563,
+      "kan_Knda_tpc_delta_pct": -0.562929082289067,
+      "tam_Taml_fert": 2.4512,
+      "tam_Taml_tpc": 0.2683691145843471,
+      "tam_Taml_fert_delta_pct": -0.8714694971776867,
+      "tam_Taml_tpc_delta_pct": -0.24312549930692068,
+      "ben_Beng_fert": 2.1505667313387113,
+      "ben_Beng_tpc": 0.3230360991172704,
+      "ben_Beng_fert_delta_pct": -1.360726927746705,
+      "ben_Beng_tpc_delta_pct": -0.6445044555771355
+    }
+  ],
+  "seed": {
+    "random_dot_occurrences_in_source": 1,
+    "stdout_identical_without_seed": true,
+    "stdout": "tokenizer: gpt2\nlang      fertility (tok/word)    tok/char\n------------------------------------------\neng                       1.27       0.226\nhin                       7.45       1.579\n\nhin is 5.89x the fertility of eng (worse tokenization)\n"
+  },
+  "special_tokens_samples_xlmr": {
+    "add_special_tokens=False": {
+      "eng": 1.2830627705627706,
+      "hin": 1.4151190476190476
+    },
+    "add_special_tokens=True": {
+      "eng": 1.5500541125541125,
+      "hin": 1.7510714285714286
+    }
+  },
+  "special_tokens_flores_xlmr": {
+    "add_special_tokens=False": {
+      "eng_Latn": 1.4376430063698566,
+      "hin_Deva": 1.5055586001422465
+    },
+    "add_special_tokens=True": {
+      "eng_Latn": 1.5411285585504824,
+      "hin_Deva": 1.5951896243891392
+    }
+  },
+  "split_space_stats": {
+    "eng": {
+      "lines": 10,
+      "lines_with_double_space": 1,
+      "phantom_empty_words": 1,
+      "true_words": 78
+    },
+    "hin": {
+      "lines": 10,
+      "lines_with_double_space": 1,
+      "phantom_empty_words": 1,
+      "true_words": 61
+    },
+    "eng_Latn": {
+      "lines": 1012,
+      "lines_with_double_space": 0,
+      "phantom_empty_words": 0,
+      "true_words": 21901
+    },
+    "hin_Deva": {
+      "lines": 1012,
+      "lines_with_double_space": 6,
+      "phantom_empty_words": 6,
+      "true_words": 25643
+    },
+    "kan_Knda": {
+      "lines": 1012,
+      "lines_with_double_space": 208,
+      "phantom_empty_words": 377,
+      "true_words": 16100
+    },
+    "tam_Taml": {
+      "lines": 1012,
+      "lines_with_double_space": 75,
+      "phantom_empty_words": 100,
+      "true_words": 16775
+    },
+    "ben_Beng": {
+      "lines": 1012,
+      "lines_with_double_space": 71,
+      "phantom_empty_words": 80,
+      "true_words": 19506
+    }
+  },
+  "nfc_stats": {
+    "eng": {
+      "lines_changed_by_NFC": 0,
+      "codepoints_before": 448,
+      "codepoints_after": 448
+    },
+    "hin": {
+      "lines_changed_by_NFC": 0,
+      "codepoints_before": 290,
+      "codepoints_after": 290
+    },
+    "eng_Latn": {
+      "lines_changed_by_NFC": 0,
+      "codepoints_before": 131966,
+      "codepoints_after": 131966
+    },
+    "hin_Deva": {
+      "lines_changed_by_NFC": 93,
+      "codepoints_before": 131058,
+      "codepoints_after": 131180
+    },
+    "kan_Knda": {
+      "lines_changed_by_NFC": 7,
+      "codepoints_before": 138040,
+      "codepoints_after": 138027
+    },
+    "tam_Taml": {
+      "lines_changed_by_NFC": 2,
+      "codepoints_before": 154133,
+      "codepoints_after": 154131
+    },
+    "ben_Beng": {
+      "lines_changed_by_NFC": 609,
+      "codepoints_before": 129042,
+      "codepoints_after": 130391
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "n_eng": 10,
+  "n_hin": 10,
+  "entity_found_in_hindi": {
+    "Bengaluru International Airport": false,
+    "March": false,
+    "Quarterly Review": false,
+    "Thursday": false,
+    "MG Road": false,
+    "NASA": false,
+    "ISRO": false,
+    "GPU": false,
+    "coffee": false
+  },
+  "matched_pairs_any_position": 5,
+  "matched_pairs_same_line": 1,
+  "tokenizers": {
+    "gpt2": {
+      "all_lines_tokens_eng": 96,
+      "all_lines_tokens_hin": 459,
+      "all_lines_hin_over_eng_tokens": 4.78125,
+      "matched_pairs_tokens_eng": 47,
+      "matched_pairs_tokens_hin": 242,
+      "matched_pairs_hin_over_eng_tokens": 5.148936170212766
+    },
+    "xlmr": {
+      "all_lines_tokens_eng": 97,
+      "all_lines_tokens_hin": 88,
+      "all_lines_hin_over_eng_tokens": 0.9072164948453608,
+      "matched_pairs_tokens_eng": 47,
+      "matched_pairs_tokens_hin": 45,
+      "matched_pairs_hin_over_eng_tokens": 0.9574468085106383
+    }
+  }
+}

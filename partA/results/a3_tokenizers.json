@@ -1,0 +1,8 @@
+{
+  "gpt2": "GPT-2 byte-level BPE, 50k vocab (the v0 report's tokenizer)",
+  "o200k": "OpenAI o200k byte-level BPE, 200k vocab",
+  "llama3-128k": "Llama-3 byte-level BPE, 128k vocab (open analog of the served model's 128k vocab; NOT the served tokenizer)",
+  "xlmr": "XLM-R SentencePiece unigram, 250k vocab, trained on CC-100 (100 langs incl. all 8 here)",
+  "muril": "MuRIL WordPiece, Indic-specific (17 Indian languages + English)",
+  "sarvam1": "Sarvam-1 tokenizer, Indic-optimized decoder LM tokenizer"
+}

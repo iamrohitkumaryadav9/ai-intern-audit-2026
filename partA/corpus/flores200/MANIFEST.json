@@ -1,0 +1,182 @@
+{
+  "source_url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+  "archive_sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+  "license": "CC-BY-SA 4.0 (https://github.com/facebookresearch/flores README, 'Licenses')",
+  "preprocessing": "strip trailing newline only; no normalization; no filtering",
+  "splits": {
+    "devtest": {
+      "n_metadata_rows": 1012,
+      "domains": {
+        "wikinews": 341,
+        "wikibooks": 351,
+        "wikivoyage": 320
+      },
+      "languages": {
+        "eng_Latn": {
+          "name": "English",
+          "n_lines": 1012,
+          "sha256": "612e9fbe87997617c0fa8fa8929654a4f49b728d96738112c2b86ef6a1d78d88",
+          "lines_edge_space_trimmed": 0,
+          "lines_with_internal_double_space_kept": 0,
+          "lines_not_NFC": 0,
+          "duplicate_lines": 0
+        },
+        "hin_Deva": {
+          "name": "Hindi",
+          "n_lines": 1012,
+          "sha256": "a5a4aea2f5479b21f56ad2e7bd26473673066312bd3d4e539387b83183cffce4",
+          "lines_edge_space_trimmed": 18,
+          "lines_with_internal_double_space_kept": 6,
+          "lines_not_NFC": 93,
+          "duplicate_lines": 0
+        },
+        "mar_Deva": {
+          "name": "Marathi",
+          "n_lines": 1012,
+          "sha256": "3205f4cf9f4807c42886e5594e883abbd5e59c640f242c634a2a6c7ef1e4bcaf",
+          "lines_edge_space_trimmed": 184,
+          "lines_with_internal_double_space_kept": 57,
+          "lines_not_NFC": 0,
+          "duplicate_lines": 0
+        },
+        "ben_Beng": {
+          "name": "Bengali",
+          "n_lines": 1012,
+          "sha256": "6699aa77b4c93d520971868cd5ff06a1e3b5ddfde852da13337f5194bc23086f",
+          "lines_edge_space_trimmed": 0,
+          "lines_with_internal_double_space_kept": 71,
+          "lines_not_NFC": 609,
+          "duplicate_lines": 0
+        },
+        "kan_Knda": {
+          "name": "Kannada (Dravidian)",
+          "n_lines": 1012,
+          "sha256": "d68d305d5bb3f21c34cb7ade3ef93548c94795225fc74e19953dd655fd2622dc",
+          "lines_edge_space_trimmed": 83,
+          "lines_with_internal_double_space_kept": 208,
+          "lines_not_NFC": 7,
+          "duplicate_lines": 0
+        },
+        "tam_Taml": {
+          "name": "Tamil (Dravidian)",
+          "n_lines": 1012,
+          "sha256": "a18b26bf278e458f085c70173d6789d6108cb2e3346c81a1bd0f8aceb4ea30e4",
+          "lines_edge_space_trimmed": 0,
+          "lines_with_internal_double_space_kept": 75,
+          "lines_not_NFC": 2,
+          "duplicate_lines": 0
+        },
+        "tel_Telu": {
+          "name": "Telugu (Dravidian)",
+          "n_lines": 1012,
+          "sha256": "d9f933d74c6b1bde48fe3a096a4bb103ca38a0864502e781423d68c95e6ea192",
+          "lines_edge_space_trimmed": 30,
+          "lines_with_internal_double_space_kept": 136,
+          "lines_not_NFC": 1,
+          "duplicate_lines": 0
+        },
+        "mal_Mlym": {
+          "name": "Malayalam (Dravidian)",
+          "n_lines": 1012,
+          "sha256": "fe08cf95fc451a0c462224539a7070695b7bf0b36d586679d33ae871e7b7dfb6",
+          "lines_edge_space_trimmed": 0,
+          "lines_with_internal_double_space_kept": 54,
+          "lines_not_NFC": 4,
+          "duplicate_lines": 0
+        }
+      }
+    },
+    "dev": {
+      "n_metadata_rows": 997,
+      "domains": {
+        "wikinews": 348,
+        "wikibooks": 301,
+        "wikivoyage": 348
+      },
+      "languages": {
+        "eng_Latn": {
+          "name": "English",
+          "n_lines": 997,
+          "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a",
+          "lines_edge_space_trimmed": 0,
+          "lines_with_internal_double_space_kept": 1,
+          "lines_not_NFC": 0,
+          "duplicate_lines": 0
+        },
+        "hin_Deva": {
+          "name": "Hindi",
+          "n_lines": 997,
+          "sha256": "7214b59eeba7d2d8e94df4c26718aeb2947b5c551fa69343e3e81eb541640234",
+          "lines_edge_space_trimmed": 16,
+          "lines_with_internal_double_space_kept": 7,
+          "lines_not_NFC": 90,
+          "duplicate_lines": 0
+        },
+        "mar_Deva": {
+          "name": "Marathi",
+          "n_lines": 997,
+          "sha256": "a63d3757d940ccf1d6eca5b1f107d4c2b2edacdd633db149fd79e0c2edfc4118",
+          "lines_edge_space_trimmed": 200,
+          "lines_with_internal_double_space_kept": 59,
+          "lines_not_NFC": 0,
+          "duplicate_lines": 0
+        },
+        "ben_Beng": {
+          "name": "Bengali",
+          "n_lines": 997,
+          "sha256": "aee7fe16ec08ee5997a1aeb85e6bba27072cbb108b193fa20ca9bfc084872f65",
+          "lines_edge_space_trimmed": 0,
+          "lines_with_internal_double_space_kept": 50,
+          "lines_not_NFC": 586,
+          "duplicate_lines": 0
+        },
+        "kan_Knda": {
+          "name": "Kannada (Dravidian)",
+          "n_lines": 997,
+          "sha256": "4f70dca8375cd0e0d8a39d678644ded52206ffcc9764d08e37fb6adb1ae92ae0",
+          "lines_edge_space_trimmed": 143,
+          "lines_with_internal_double_space_kept": 299,
+          "lines_not_NFC": 10,
+          "duplicate_lines": 0
+        },
+        "tam_Taml": {
+          "name": "Tamil (Dravidian)",
+          "n_lines": 997,
+          "sha256": "d3dd7b2de41f1e465aa6ec90e473bb0359fca968b66b7c9c271f251d9ffda48f",
+          "lines_edge_space_trimmed": 0,
+          "lines_with_internal_double_space_kept": 83,
+          "lines_not_NFC": 2,
+          "duplicate_lines": 0
+        },
+        "tel_Telu": {
+          "name": "Telugu (Dravidian)",
+          "n_lines": 997,
+          "sha256": "c6727403541e4b5a937abecbb4dd17f03a4437ccef278c1c82133b9f129bfeba",
+          "lines_edge_space_trimmed": 22,
+          "lines_with_internal_double_space_kept": 112,
+          "lines_not_NFC": 3,
+          "duplicate_lines": 0
+        },
+        "mal_Mlym": {
+          "name": "Malayalam (Dravidian)",
+          "n_lines": 997,
+          "sha256": "ebb2a259a3f9660fda0c2521e3dc29cc651a05a0bf3a6922f053efe08f88ed86",
+          "lines_edge_space_trimmed": 1,
+          "lines_with_internal_double_space_kept": 75,
+          "lines_not_NFC": 8,
+          "duplicate_lines": 0
+        }
+      }
+    }
+  },
+  "dev_devtest_exact_overlap": {
+    "eng_Latn": 0,
+    "hin_Deva": 0,
+    "mar_Deva": 0,
+    "ben_Beng": 0,
+    "kan_Knda": 0,
+    "tam_Taml": 0,
+    "tel_Telu": 0,
+    "mal_Mlym": 0
+  }
+}

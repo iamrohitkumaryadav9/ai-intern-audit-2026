@@ -38,3 +38,59 @@ whether they mean anything.
 10. Scope: GPT-2 (50k vocab) is not the served model's tokenizer (`model_spec.md`: 128k vocab).
 
 **Next:** isolate each one in its own experiment before claiming anything.
+
+---
+
+## E1 — Corpus acquisition (FLORES-200)
+
+**Hypothesis:** FLORES-200 dev/devtest gives a clean, sentence-aligned eval set for eng/hin/kan/tam (+tel/mal/ben/mar
+at no extra cost; ben/mar/tel are Part C languages).
+
+**Command:** download `https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz` (sha256 `b8b0b767…11f6`), then
+`python -I partA/scripts/build_corpus.py partA/corpus/raw/flores200_dataset.tar.gz partA/corpus`.
+License checked on the upstream GitHub README (CC-BY-SA 4.0). The tarball README does not state it.
+
+**Surprise / dead end:** my first build had a strict "no edge whitespace" assertion and **failed** on hin_Deva devtest
+line 5. Investigation: stray leading/trailing ASCII spaces in Indic files only. mar_Deva has 184/1012 devtest lines,
+kan_Knda 83, tel_Telu 30, hin_Deva 18, eng_Latn 0. These would add whitespace tokens to Indic languages only. Decision:
+trim edge spaces and record the count per language. Internal double spaces are kept and counted: eng 0, kan 208/1012
+lines. That count became direct evidence for E2.
+
+**Second surprise:** NFC is *not* a no-op on FLORES. 93 hin lines and 609 ben lines change under NFC; eng changes 0.
+This made me take the NFC line in fertility.py more seriously than I had planned. See E2.
+
+**Result:** 8 languages × (1012 devtest + 997 dev) lines, aligned, 0 duplicates, 0 dev∩devtest exact overlap.
+Manifest with per-file sha256 is in `partA/corpus/flores200/MANIFEST.json`.
+
+---
+
+## E2 — One-flag-at-a-time ablation of fertility.py
+
+**Hypothesis:** each suspicion from E0 either moves the reported numbers (a defect) or it does not (harmless).
+Only a measured delta counts.
+
+**Setup:** `analyze_v0` is a parameterised copy of the original. With default flags it is **asserted equal** to the
+untouched original module's `analyze()` on both samples, then exactly one flag is flipped per row.
+**Command:** `& $PY partA/experiments/a2_ablations.py` → `partA/results/a2_ablations.{md,json}`.
+
+**Results (samples, gpt2; hin/eng fertility ratio, v0 = 5.89×):**
+- `split()` instead of `split(" ")`: eng +1.4%, hin +2.0%, ratio 5.92×. On FLORES the effect is language-skewed:
+  eng +0.0%, kan **+2.0%** (377 phantom empty "words"), tam +0.5%, ben +0.4%. **Survives as a bug**, but small.
+- no `lower()`: eng −2.8% (FLORES −3.3%), Indic unchanged, ratio **6.06×**. Lowercasing *adds* English tokens because
+  the vocab is cased. **Survives**: it measures text that is never served, and the bias is one-sided.
+- no NFC: samples **exactly unchanged** (0 lines differ). FLORES gpt2 tok/word hin −0.1%, ben −0.5%.
+  **Hypothesis rejected as a bug**: harmless for the reported numbers, ≤0.5% on real data.
+- `random.seed(1337)` removed: stdout byte-identical, and `random.` occurs once in the file. **Harmless dead code.**
+- `add_special_tokens=False` → True (xlmr): tok/word eng 1.283→1.550 (+21%), hin 1.415→1.751 (+24%). So `False` is
+  **correct**: special tokens are a fixed per-request cost, and including them inflates short lines most.
+- graphemes instead of code points: Indic tok/char **+53% to +60%**, English 0%. hin/eng tok/char goes from 7.0× to
+  10.8×. So the report's "tok/char agrees with tok/word" depends entirely on an arbitrary definition of "character".
+- ratio of sums instead of mean of ratios: ≤1.4% everywhere. Minor.
+
+**Biggest surprise:** on the same FLORES text, xlmr gives hin/eng fertility **1.05×** where gpt2 gives **6.11×**.
+REPORT_v0's "property of the script, not the tokenizer" is directly falsified.
+
+**What changed in my understanding:** the code bugs are each only 1–3%. The large distortions are (a) the choice
+of tokenizer and (b) the denominator. FLORES true word counts differ a lot for the same content: eng 21,901,
+hin 25,643 (+17%), kan 16,100 (−26%), tam 16,775 (−23%). So tok/word ratios can't be cost ratios.
+**Next:** check whether the sample corpora are actually parallel, then do A3 with a content-constant denominator.

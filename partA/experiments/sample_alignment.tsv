@@ -1,0 +1,11 @@
+hin_line	hin_gloss_by_auditor	best_eng_match_line	match_quality
+1	I really like morning tea.	-	none
+2	It is raining lightly in Bengaluru today.	-	none (eng 1 mentions Bengaluru but is about airport traffic)
+3	I bought this book just yesterday.	3	partial (eng adds "from a small shop near MG Road")
+4	We are going to Mysuru next week.	8	full, different line
+5	Have you eaten (food)?	-	none
+6	The train arrived right on time.	5	full, different line
+7	Children are playing cricket in the ground.	4	full, different line
+8	I need a little water.	-	none
+9	There was a lot of work at the office today.	-	none
+10	The books are kept in the cupboard.	7	near (eng is an imperative "Please keep the books in the cupboard.")
