@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+partA/corpus/raw/
+.hf_cache/
+.pydeps/
