@@ -49,7 +49,7 @@ paired-bootstrap CIs, which resample sentence indices jointly so alignment is ke
 |---|---|---|---|---|
 | whitespace word (v0's fertility) | orthographic words | 2.15× | 12.05× | words per unit of content vary 0.68–1.17× across these languages (agglutination, separate postpositions) |
 | grapheme cluster | user-perceived characters | 3.87× | 12.93× | Indic needs 0.58–0.76× as many graphemes for the same content, and UAX#29 itself splits Kannada conjuncts but not Devanagari ones |
-| UTF-8 byte | storage size | 0.99× | 3.11× | Indic code points are 3 bytes, so a byte denominator makes good tokenizers look *better* on Indic than on English (xlmr 0.11 vs 0.23 tok/byte) |
+| UTF-8 byte | storage size | 0.99× | 3.12× | Indic code points are 3 bytes, so a byte denominator makes good tokenizers look *better* on Indic than on English (xlmr 0.11 vs 0.23 tok/byte) |
 | parallel sentence (**parity**) | **meaning** | **2.52×** | **8.86×** | only as good as the translation, and translationese is the caveat |
 
 The ratios in the first three rows are tok/unit(L) ÷ tok/unit(eng), computed from `a3_results.md`. For example,

@@ -2,7 +2,8 @@
 
 **To:** leadership · **Re:** routing and cost budget for Indic traffic · **Evidence:** `partA/corrected_analysis.md`
 
-**Bottom line.** REPORT_v0's "Hindi costs 5.89× English" is wrong in method and points the wrong way. It used a
+**Bottom line.** REPORT_v0's "Hindi costs 5.89× English" is wrong in method, and it misdirects the decision: for a
+128k tokenizer it overstates Hindi and understates the languages that are actually expensive. It used a
 tokenizer we don't serve (GPT-2), ten sentences that turned out not to be translations of each other, and a metric
 (tokens per word) that doesn't hold the content constant. Measured properly, on 1012 professionally translated
 sentences per language, the cost premium depends mostly on the **tokenizer**, and the problem languages are
