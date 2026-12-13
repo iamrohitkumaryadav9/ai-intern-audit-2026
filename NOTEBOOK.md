@@ -124,6 +124,7 @@ mutually inconsistent answers.
 **Result (parity = tokens(L)/tokens(eng) on the same 1012 sentences):** gpt2 hin 7.41, kan 13.59, tam 15.54.
 llama3-128k hin 2.52, kan 8.86, tam 7.65. o200k 1.57–1.98. xlmr 1.22–1.38. muril 1.01–1.20. sarvam1 1.07–1.36.
 Paired-bootstrap 95% CIs are ±1–2% of the estimate. The dev split replicates within 0.03 in almost every cell.
+*[Corrected in E6: this was eyeballed and overstated. The true figure is 32/42 cells within 0.03, all within 2.6% relative.]*
 
 **Surprises:**
 1. v0 *understated* Hindi even for its own tokenizer: gpt2 parity is 7.41×, not 5.89×.
@@ -144,3 +145,41 @@ Paired-bootstrap 95% CIs are ±1–2% of the estimate. The dev split replicates 
 measured with the *production* tokenizer. The served model's tokenizer is not available; llama3-128k is the
 closest open analogue, labelled as such everywhere.
 **Next:** regression tests (12 written, 12 pass), then Part B.
+
+---
+
+## E5 — Part B from the spec alone, then against the log
+
+**Hypothesis 1:** KV bytes/token = 2·28·8·128·2 = 114,688 B, and the pool = 24·0.92 − 8.4 − 1.6 = 12.08 GB, so
+25 sequences of 4096 tokens fit.
+**Command:** `& $PY partB/analysis.py` → `partB/results/`.
+**Result:** survives. 13/13 `kv_cache_util` values match within 2-dp rounding. Preemptions are 7 = 32−25 and
+23 = 48−25. The 24 GiB alternative predicts 0.82 at batch 24 against 0.93 logged, so it is rejected.
+
+**Dead end / my own bug:** my first run showed "mismatches" on the short-prompt batch-32/64 rows. The cause was my
+code: I applied the 25-sequence cap (valid only for 4096-token sequences) to 768-token sequences, whose capacity is
+137. After fixing it to a per-row capacity, every row matches. I'm recording this because it is exactly the
+kind of error that would have produced a false "anomaly".
+
+**Fact-check that changed a number I almost wrote:** I had assumed vLLM's default block size is 16. vLLM main's
+`config/cache.py` says `DEFAULT_BLOCK_SIZE = 64` (and `DEFAULT_GPU_MEMORY_UTILIZATION = 0.92`, matching the spec).
+It doesn't change any result, because all lengths here are multiples of 64, but I would have stated it wrongly.
+I also verified the metric name `vllm:num_preemptions` in `vllm/v1/metrics/loggers.py`.
+
+**Hypothesis 2 (B3):** `reported_tok_s` includes prompt tokens. It survives on all 13 rows to within 0.03%.
+Batch-24 goodput is 200.9 tok/s by both wall clock and counter rescaling.
+
+**Hypothesis 3 (B2):** the batch 24→32 drop is caused by preemption once the KV pool holds 25. It survives for
+batch 32: the two-wave model gives 97.0 s against 94.71 s measured. **It only partly explains batch 48:** 122.3 s
+predicted against 151.41 s measured, leaving 29 s unexplained. I left this as an open hypothesis (thrashing) with a
+falsifiable B4 prediction rather than forcing a fit.
+
+**Surprise:** a single effective bandwidth of 191–200 GB/s explains `itl_ms_p50` on all 13 rows. So decode is
+bandwidth-bound and the pre-cliff sub-linearity is the KV-read term, not a scheduler problem.
+Also, wall ≈ N·TTFT + (gen−1)·ITL on the 11 non-preempted rows, which suggests serialised prefill.
+
+**Unreconciled:** e2e_p95 > wall clock on 12/13 rows, and TTFT is flat with batch. I flagged these and did not
+use them for any conclusion.
+
+**Proposed change:** `max_num_seqs=24`. Predicted from measured rows: batch-48 goodput +24%. Honest trade-offs:
+0% gain at batch 32, and a worse p95 for the second wave.

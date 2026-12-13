@@ -127,6 +127,21 @@ def test_add_special_tokens_false_is_correct():
     assert len(tok.encode(s, add_special_tokens=True)) == len(enc(s)) + 1   # +<|begin_of_text|>
 
 
+# ---------- latent robustness issues (do not affect the reported numbers) ----------
+
+def test_v0_crashes_on_special_token_text_v1_does_not(v0):
+    s = "Our docs mention <|endoftext|> as a marker."
+    with pytest.raises(ValueError):
+        v0.load_tokenizer("gpt2")(s)
+    assert len(load_encoder("gpt2").encode(s)) > 0
+
+
+def test_bom_is_not_tokenized_by_v1(tmp_path):
+    p = tmp_path / "bom.txt"
+    p.write_bytes("﻿hello world\n".encode("utf-8"))
+    assert v1.read_lines(str(p)) == ["hello world"]
+
+
 # ---------- corpus integrity ----------
 
 def test_corpus_manifest_matches_files():

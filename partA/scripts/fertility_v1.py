@@ -70,7 +70,9 @@ def stats(lines, enc: Encoder, *, split_space=False):
 
 
 def read_lines(path: str, **kw):
-    with open(path, encoding="utf-8") as f:
+    # utf-8-sig: a BOM (written by e.g. Windows PowerShell 5.1) is not stripped by
+    # str.strip() and costs gpt2 3 extra tokens on line 1. v0 used plain "utf-8".
+    with open(path, encoding="utf-8-sig") as f:
         lines = [prepare(raw, **kw) for raw in f]
     return [ln for ln in lines if ln]
 
