@@ -94,3 +94,53 @@ REPORT_v0's "property of the script, not the tokenizer" is directly falsified.
 of tokenizer and (b) the denominator. FLORES true word counts differ a lot for the same content: eng 21,901,
 hin 25,643 (+17%), kan 16,100 (−26%), tam 16,775 (−23%). So tok/word ratios can't be cost ratios.
 **Next:** check whether the sample corpora are actually parallel, then do A3 with a content-constant denominator.
+
+---
+
+## E3 — Are the v0 samples parallel?
+
+**Hypothesis:** REPORT_v0 calls the samples parallel line-by-line. If they are not, every cross-language number
+from them compares different content.
+
+**Command:** `& $PY partA/experiments/a2_sample_parallelism.py` → `partA/results/a2_sample_parallelism.json`.
+
+**Result:** 0 of 9 English named entities or acronyms (NASA, ISRO, GPU, MG Road, March, Thursday, airport, Quarterly
+Review, coffee) occur in the Hindi file in any Devanagari spelling. By my own reading of the Hindi (glosses in
+`sample_alignment.tsv`; a native speaker should confirm), 5 of 10 Hindi lines have an English counterpart anywhere,
+and only 1 is on the same line. gpt2 tokens hin/eng: all lines 4.78×, matched pairs only 5.15×.
+**Interpretation:** confirmed, not parallel. The 10-line samples can't support any cross-language ratio.
+The magnitude (≈8%) is less important than the fact that the comparison is undefined.
+
+---
+
+## E4 — A3 corrected analysis, 6 tokenizers × 8 languages
+
+**Hypothesis:** if the denominator holds *content* constant (parallel sentences), the language "premium" depends
+mainly on the tokenizer, not the script. Script-unit denominators (word, grapheme, byte) give different and
+mutually inconsistent answers.
+
+**Command:** `& $PY partA/scripts/analyze.py` (≈2 min) → `partA/results/a3_results.md`, `a3_metrics.csv`, `a3_sensitivity.csv`.
+
+**Result (parity = tokens(L)/tokens(eng) on the same 1012 sentences):** gpt2 hin 7.41, kan 13.59, tam 15.54.
+llama3-128k hin 2.52, kan 8.86, tam 7.65. o200k 1.57–1.98. xlmr 1.22–1.38. muril 1.01–1.20. sarvam1 1.07–1.36.
+Paired-bootstrap 95% CIs are ±1–2% of the estimate. The dev split replicates within 0.03 in almost every cell.
+
+**Surprises:**
+1. v0 *understated* Hindi even for its own tokenizer: gpt2 parity is 7.41×, not 5.89×.
+2. Fertility ratio ≠ parity, and the error changes sign by language. gpt2 hin fertility ratio 6.33 vs parity 7.41
+   (understates by 15%); kan 18.48 vs 13.59 (overstates by 36%). Exact identity: fertility ratio = parity ÷ words ratio.
+   Words per same content: hin 1.17×, kan 0.74×, mal 0.68× of English.
+3. tok/byte ranks Indic as *better* than English for good tokenizers (xlmr 0.11 vs 0.23), because Indic code points
+   are 3 bytes. tok/grapheme ranks Indic about 2× worse even for muril, whose parity is about 1.1. So every
+   script-unit denominator gives a different answer.
+4. **NFC sensitivity is tokenizer-dependent.** It's ≤1% for gpt2/xlmr, but sarvam1 Bengali parity goes from 1.28 to
+   1.12 (−13%) under NFC (609/1012 ben lines carry precomposed nukta letters). This refined my E2 verdict: the NFC line
+   is harmless *for v0's numbers*, but normalisation policy must match the production pipeline.
+5. muril maps 131 Telugu tokens to [UNK]. That undercounts slightly, but it's an encoder tokenizer anyway.
+6. Grapheme segmentation is script-dependent: GB9c joins Devanagari conjuncts but not Kannada ones (`ಕನ್ನಡ` → 4
+   clusters). So "grapheme" is not even a uniform unit across Indic scripts.
+
+**Decision metric (provisional, to be challenged in the review):** token parity vs English on parallel text,
+measured with the *production* tokenizer. The served model's tokenizer is not available; llama3-128k is the
+closest open analogue, labelled as such everywhere.
+**Next:** regression tests (12 written, 12 pass), then Part B.
