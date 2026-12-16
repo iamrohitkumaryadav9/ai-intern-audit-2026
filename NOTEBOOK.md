@@ -274,3 +274,14 @@ Part C memo length: 798 → 925 words. The added decision procedure costs about 
 `uv python find 3.12` (verified: Python 3.12.15, 38/38 pass).
 **Not changed:** the personal declaration in AI_USAGE.md is left blank for me to write. No native-speaker validation
 has been done or claimed; the Hindi glosses remain marked as unverified.
+
+---
+
+## E9 — 2026-12-16 Part C memo page-length check
+
+**Hypothesis:** the Part C memo fits the brief's one-page limit. E7 and E8 judged this from word counts only.
+**Experiment:** rendered both memos to A4 (10 pt body, 9 pt tables, 15 mm margins) and counted pages.
+**Result:** rejected for Part C: 2 pages. The A4 memo is 1 page. Rendering also showed that the day-5 gate bullets
+collapsed into one paragraph, and that "<language>" was swallowed as an HTML tag.
+**Revision:** tightened the wording and fixed both formatting bugs. Part C is now 1 page. No threshold, recommendation
+or arithmetic changed.
