@@ -1,62 +1,50 @@
 # AI usage
 
-## What the AI did
+I used **Claude Code (Claude Opus 5.5) as an agent**. It wrote essentially all of the code, ran the experiments and
+drafted every document, including NOTEBOOK.md. I directed it through a detailed brief and follow-up reviews.
 
-This submission was produced with **Claude Code (Claude Opus 5.5) running as an agent** in my repository. It
-received a detailed task prompt I wrote. **The agent wrote essentially all of the code and the first drafts of
-every document** and ran every experiment: corpus build, ablations, tokenizer analysis, Part B script, tests. It
-also kept NOTEBOOK.md as it worked. I'm stating that plainly, because what matters here is which parts I understand
-and have checked.
+## How the work was split
 
-| area | AI role |
-|---|---|
-| `build_corpus.py`, `tokaudit.py`, `analyze.py`, `fertility_v1.py`, the experiments, the tests | written by the agent |
-| `partB/analysis.py`, `partC/arithmetic.py` | written by the agent |
-| README / corrected_analysis / memos / calculations / DEFENSE | drafted by the agent |
-| Hindi glosses in `partA/experiments/sample_alignment.tsv` | the agent's translation. **Needs a native-speaker check** (I can do Hindi) |
+**My direction**
+- **Evaluation requirements.** The brief I gave the agent required, for every claimed flaw, a hypothesis, an isolated
+  experiment, before/after numbers and remaining uncertainty. It also required a regression test per confirmed
+  defect, at least two tokenizers and denominators, and a cross-check of important arithmetic.
+- **Reporting rules.** No invented bugs, results or dead ends; failed hypotheses stay in the notebook; anything
+  untested is marked unverified.
+- **Review of Part C.** I found two flaws in the memo. It priced a six-language SFT while recommending a two-language
+  fallback, and it had no rule for results between the 55% kill and 70% ship thresholds. Both are fixed.
+- **Final checks I asked for.** A consistency sweep of the whole submission, a clean rebuild, and a check of the
+  archive contents. I also ruled out claiming any native-speaker validation.
 
-## Where the AI was wrong, and how it was caught
+**The agent's work**
+- All scripts and tests, and the corpus build from FLORES-200.
+- The specific technical choices within that brief: parity as the decision metric, the tokenizer set,
+  `max_num_seqs=24`, and prompt-first for Part C.
+- The Hindi glosses in `partA/experiments/sample_alignment.tsv`. **No native speaker has checked them.** The main
+  evidence that the samples aren't parallel is the named-entity check, which doesn't depend on the glosses.
 
-All of these are recorded in NOTEBOOK.md (E5, E6), where they happened:
+In NOTEBOOK.md, "I" is the agent, except where E8 credits my review of Part C.
 
-1. **Hallucination-in-waiting:** it assumed vLLM's default KV block size is 16. Reading vLLM's source showed 64. No
-   result changed, because all lengths are multiples of 64, but the wrong value would have gone into the write-up.
-2. **A bug that looked like a finding:** its first Part B script applied the 4096-token capacity (25) to 768-token
-   sequences. That produced fake "mismatches" with the log on short-prompt rows. Fixed by computing capacity per row.
-3. **Overstated replication:** it wrote "dev replicates within 0.03 in almost every cell". That was true for only
-   32/42 cells. Corrected to "within 2.6% relative".
-4. **Arithmetic slips caught by recomputing from the result files:** "2% audit = 480 pairs" (actually 80; replaced
-   with a meaningful 770-pair figure); "11/13 rows" (12/13); "917.5 MiB" (896 MiB); "+3.4%" (+3.5%); fp8 estimate
-   "336 tok/s" (333).
-5. **A fabricated dead end:** while drafting the notebook it wrote that its "first instinct was SFT" for Part C. That
-   was not true of its actual reasoning, so it was deleted before commit and replaced with what actually happened.
-   This is exactly the "notebook written after the fact" failure the brief warns about.
-6. **Caught by my own review, not by the AI.** Part C applied the six-language SFT cost (12k pairs, 43M tokens) to
-   a two-language fallback, and gave no decision rule for results between the 55% kill and 70% ship thresholds.
-   The agent's follow-up pass, prompted by that review, found more:
-   - an underived "≈2 GPU-h per eval sweep" (actually ≈0.2);
-   - a counterfactual whose fix still didn't fit the reviewer budget (700 > 500 judgments);
-   - a counterfactual that contradicted the memo's own filtering procedure;
-   - "≈460 English tokens" applied to languages where it is up to 710;
-   - "≈2.8 Kannada contexts", which contradicts "doesn't fit at all";
-   - an unjustified "≈3×" routing threshold;
-   - a comparison against a log column the document itself calls unreliable.
-   All are recorded in NOTEBOOK E8.
-7. Its first corpus-build assertion failed on real FLORES data (stray spaces in Indic files). That was a correct
-   alarm, not an AI error, and the investigation became evidence for A2.
+## Where the AI misled, and how it was caught
 
-## What was verified independently of the AI's prose
+1. **Wrong fact from memory.** It assumed vLLM's default KV block size is 16; the vLLM source says 64. No result changed.
+2. **A bug that looked like a finding.** Its first Part B script applied the 4096-token capacity (25) to 768-token
+   sequences, which created false mismatches with the log.
+3. **Overstated replication.** It wrote that the dev split agreed "within 0.03 in almost every cell". Only 32 of 42
+   cells did. The claim is now "within 2.6% relative".
+4. **An invented notebook line.** It wrote that its "first instinct was SFT" for Part C, which wasn't true. It removed
+   the line before committing.
+5. **Part C didn't match its own recommendation.** These are the two flaws I found, above. The follow-up sweep then
+   found more, including an evaluation-cost estimate that was 10× too high and a reviewer plan that exceeded its own
+   budget.
 
-- Every number in the documents was re-derived from the generated JSON/CSV, or by hand for Part B (`partB/test_partB.py`
-  re-derives the headline numbers by hand arithmetic, not through `analysis.py`).
-- v0's exact output was reproduced before any change, and the ablation harness is *asserted* equal to the original code.
-- The FLORES license and vLLM metric names were checked against upstream sources, not taken from memory.
-- 38/38 tests pass (21 at first submission; 17 Part C tests added in the final review). A clean rebuild
-  reproduces all result files byte-for-byte (see README).
+Details are in NOTEBOOK.md (E5, E6, E8).
 
-## To be completed by me (the submitter) before submission
+## What was checked, and what wasn't
 
-<!-- Be specific and honest; the defence will probe exactly this. -->
-- Which derivations I have redone by hand myself:
-- Which parts I am not yet confident defending:
-- Native-speaker check of the Hindi glosses: (done / not done)
+- The agent reproduced v0's exact output before changing anything, and the ablation harness is asserted equal to the
+  original code.
+- 38 tests pass, and a clean rebuild reproduces the committed result files exactly. The agent ran both.
+- These checks were run by the agent. This file does not claim that I re-derived every result by hand.
+- Not verified: the served model's own tokenizer, the cause of the unexplained 29 s at batch 48, and the Part C
+  estimates for review speed and generation throughput.

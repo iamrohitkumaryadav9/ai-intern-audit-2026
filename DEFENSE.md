@@ -81,7 +81,7 @@ Numbers come from `partB/analysis.py` functions or a one-liner as noted. "cap" m
 - The served tokenizer was not measured; the 128k analogue is a proxy.
 - The 29 s unexplained at batch 48 is a hypothesis with a test, not a finding.
 - `e2e_ms_p95` > wall clock and the flat TTFT are unexplained log oddities; I did not use them.
-- The Hindi glosses in `sample_alignment.tsv` are my own reading. The objective evidence for non-parallelism is the
+- The Hindi glosses in `sample_alignment.tsv` are the AI agent's translation, not checked by a native speaker. The objective evidence for non-parallelism is the
   entity check.
 - Part C reviewer speed (1.5 min/pair) and generation throughput (1.2k tok/s) are estimates. The day-1 experiment
   measures the first.
